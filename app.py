@@ -22,9 +22,11 @@ def save_data(row):
     conn.update(data=updated_df)
 
 with st.sidebar:
-    st.markdown("### 🔐 ระบบผู้วิจัย")
-    pwd = st.text_input("รหัสผ่านแดชบอร์ด", type="password", placeholder="รหัส: ftu2569", key="admin_pwd")
-    page = st.radio("เลือกหน้า:", ["📝 แบบสอบถาม", "📊 แดชบอร์ดสถิติ"], key="nav_menu") if pwd == "ftu2569" else "📝 แบบสอบถาม"
+    st.markdown("### 🔐 สำหรับผู้วิจัย")
+    pwd = st.text_input("รหัสผ่าน", type="password", placeholder="เฉพาะเจ้าหน้าที่", key="admin_pwd")
+    page = st.radio("เลือกหน้า:", ["📝 แบบสอบถาม", "📊 แดชบอร์ดสถิติ"], key="nav_menu") if pwd == st.secrets["admin_password"] else "📝 แบบสอบถาม"
+
+
 
 if page == "📝 แบบสอบถาม":
     show_banner()
